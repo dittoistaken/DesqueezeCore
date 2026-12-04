@@ -84,7 +84,7 @@ struct StoryLayoutTests {
 
     @Test func scopeCropsEveryFrameTo239() {
         for count in StoryLayout.frameCountRange {
-            let slots = StoryLayout(fit: .scope, gap: .film).slots(for: [anamorphic, 2.0 / 3.0, 1.5, anamorphic, anamorphic].prefix(count).map { $0 })
+            let slots = StoryLayout(fit: .scope, gap: .film).slots(for: Array(([anamorphic, 2.0 / 3.0, 1.5, anamorphic, anamorphic] as [CGFloat]).prefix(count)))
             for s in slots { #expect(abs(s.width / s.height - StoryLayout.scopeAspect) < 0.01) }
             #expect(slots.first!.minY >= 0 && slots.last!.maxY <= 3840)
         }

@@ -160,10 +160,9 @@ public actor DesqueezeRenderer {
         // is not Sendable, and the pool's closure would otherwise "send" it.
         let address = Int(bitPattern: base)
         // Swift 6.0/6.1 (Xcode 16) treat the pool's closure as a region boundary and reject
-        // capturing the actor-isolated CIImage and context. The closure runs synchronously on
-        // this actor, so there is no race; newer compilers accept it without this.
+        // capturing the actor-isolated CIImage. The closure runs synchronously on this actor,
+        // so there is no race; newer compilers accept it without this.
         nonisolated(unsafe) let image = image
-        nonisolated(unsafe) let context = context
         var y = 0
         while y < h {
             let n = min(Self.stripRows, h - y)

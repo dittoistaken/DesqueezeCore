@@ -232,7 +232,8 @@ private func footprint() -> (current: UInt64, peak: UInt64) {
     }
     let source = CIImage(cgImage: ctx.makeImage()!)
     let image = DesqueezeRenderer.desqueeze(source, settings: .init(ratio: 1.5)).oriented(.right)
-    let upright = DesqueezeRenderer.atOrigin(image)
+    // Not sent anywhere concurrently; Swift 6.0/6.1 would otherwise reject passing it to the actor.
+    nonisolated(unsafe) let upright = DesqueezeRenderer.atOrigin(image)
     let space = CGColorSpace(name: CGColorSpace.displayP3)!
 
     let strips = try await DesqueezeRenderer().renderBitmap(upright, colorSpace: space, sixteenBit: false)
