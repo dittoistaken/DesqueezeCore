@@ -20,7 +20,7 @@ It is the engine of [UnSqueeze](https://dittoistaken.github.io/unsqueeze-site/),
 Swift Package Manager:
 
 ```swift
-.package(url: "https://github.com/dittoistaken/DesqueezeCore.git", branch: "main")
+.package(url: "https://github.com/dittoistaken/DesqueezeCore.git", from: "0.1.0")
 ```
 
 ## Use
